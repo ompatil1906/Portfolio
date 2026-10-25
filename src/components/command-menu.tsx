@@ -152,6 +152,15 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
     kind: "page",
     icon: <AwardIcon />,
   },
+  {
+    title: "Resume",
+    href: "/resume",
+    kind: "page",
+    icon: <FileTextIcon />,
+    shortcut: "GR",
+    keywords: ["cv", "curriculum vitae", "pdf", "bio"],
+    openInNewTab: true,
+  },
 ]
 
 const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
@@ -163,6 +172,14 @@ const SOCIAL_LINK_ITEMS: CommandLinkItem[] = SOCIAL_LINKS.map((item) => ({
 }))
 
 const OTHER_LINK_ITEMS: CommandLinkItem[] = [
+  {
+    title: "View Resume (PDF)",
+    href: "/resume",
+    kind: "link",
+    icon: <FileTextIcon />,
+    keywords: ["resume", "cv", "pdf", "curriculum vitae"],
+    openInNewTab: true,
+  },
   {
     title: "Download vCard",
     href: "/vcard",

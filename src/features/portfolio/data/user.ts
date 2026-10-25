@@ -21,6 +21,7 @@ export const USER: User = {
   phoneNumberB64: "KzkxNzQzNjA4Mzc5MA==", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   emailB64: "cGF0aWxvbTE5MDZAZ21haWwuY29t", // patilom1906@gmail.com
   website: "https://heyompatil.me",
+  resumeUrl: "/resume",
   jobTitle: "AI Engineer, GenAI & Agentic Systems",
   jobs: [
     {
@@ -68,6 +69,8 @@ export const USER: User = {
     "multi-agent",
     "full stack ai",
     "pune",
+    "om patil resume",
+    "om patil cv",
   ],
   dateCreated: "2024-03-10", // YYYY-MM-DD
 }

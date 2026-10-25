@@ -1,6 +1,9 @@
+import { SITE_INFO } from "@/config/site"
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 
 const content = `# Experience
+
+> Complete curriculum vitae and resume (PDF): ${SITE_INFO.url}/resume
 
 ${EXPERIENCES.map((item) =>
   item.positions

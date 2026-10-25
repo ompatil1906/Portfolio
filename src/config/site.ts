@@ -52,6 +52,7 @@ export const SOURCE_CODE_GITHUB_REPO = "ompatil1906/Portfolio"
 export const SOURCE_CODE_GITHUB_URL = "https://github.com/ompatil1906/Portfolio"
 
 export const SPONSORSHIP_URL = "https://github.com/sponsors/ompatil1906"
+export const RESUME_URL = "/resume"
 
 export const UTM_PARAMS = {
   utm_source: "heyompatil.me",

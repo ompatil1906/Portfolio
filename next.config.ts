@@ -162,6 +162,16 @@ const nextConfig: NextConfig = {
         destination: "/:section/:slug.md",
         permanent: true,
       },
+      {
+        source: "/resume.pdf",
+        destination: "/resume",
+        permanent: false,
+      },
+      {
+        source: "/cv.pdf",
+        destination: "/cv",
+        permanent: false,
+      },
       ...legacyBlogComponentRedirects,
     ]
   },

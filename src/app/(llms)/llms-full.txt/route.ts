@@ -36,6 +36,7 @@ function generateFullContent(): string {
   sections.push(`# ${USER.displayName} - Full AI Engineer Profile & Resume
 
 Website: ${SITE_INFO.url}
+Resume: ${SITE_INFO.url}/resume
 Title: ${USER.jobTitle}
 Location: ${USER.address}
 Headline: ${USER.headline}

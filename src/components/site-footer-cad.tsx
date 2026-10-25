@@ -141,6 +141,16 @@ export function SiteFooterCad() {
                 <li>
                   <a
                     className="link-underline"
+                    href="/resume"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    resume (pdf)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="link-underline"
                     href="/llms.txt"
                     target="_blank"
                     rel="noopener"

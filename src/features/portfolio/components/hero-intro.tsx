@@ -1,4 +1,4 @@
-import { ArrowRightIcon, MailIcon } from "lucide-react"
+import { ArrowRightIcon, FileTextIcon, MailIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { USER } from "@/features/portfolio/data/user"
@@ -30,6 +30,19 @@ export function HeroIntro() {
           >
             Explore My Work
             <ArrowRightIcon />
+          </Button>
+
+          <Button
+            className="gap-2 shadow-none"
+            variant="outline"
+            size="sm"
+            nativeButton={false}
+            render={
+              <a href="/resume" target="_blank" rel="noopener noreferrer" />
+            }
+          >
+            Resume
+            <FileTextIcon />
           </Button>
 
           <Button

@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon, FileTextIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -40,7 +40,7 @@ export function Experiences() {
             <ExperienceList experiences={EXPERIENCES.slice(MAX)} />
           </CollapsibleContent>
 
-          <div className="-mt-px flex items-center justify-center py-4">
+          <div className="-mt-px flex items-center justify-center gap-2 py-4">
             <CollapsibleTrigger
               render={
                 <Button
@@ -60,6 +60,19 @@ export function Experiences() {
                 </Button>
               }
             />
+
+            <Button
+              className="gap-2 shadow-none"
+              variant="outline"
+              size="sm"
+              nativeButton={false}
+              render={
+                <a href="/resume" target="_blank" rel="noopener noreferrer" />
+              }
+            >
+              Resume (PDF)
+              <FileTextIcon />
+            </Button>
           </div>
         </Collapsible>
       )}

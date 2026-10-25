@@ -1,4 +1,5 @@
 import { addQueryParams } from "@/utils/url"
+import { FileTextIcon } from "lucide-react"
 
 import { UTM_PARAMS } from "@/config/site"
 import { Button } from "@/components/ui/button"
@@ -39,37 +40,52 @@ export function Contact() {
           <PhoneItem phoneNumberB64={USER.phoneNumberB64} />
         </div>
 
-        <ul className="flex flex-wrap gap-2">
-          {SOCIAL_LINKS.map((item) => (
-            <li key={item.name}>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      className="text-foreground/80 shadow-none [&_svg:not([class*='size-'])]:size-4.5"
-                      variant="outline"
-                      size="icon-sm"
-                      nativeButton={false}
-                      render={
-                        <a
-                          href={addQueryParams(item.href, UTM_PARAMS)}
-                          target="_blank"
-                          rel="noopener"
-                        >
-                          {SOCIAL_ICONS[item.name]}
-                          <span className="sr-only">{item.title}</span>
-                        </a>
-                      }
-                    />
-                  }
-                />
-                <TooltipContent>
-                  {item.title} ({item.handle})
-                </TooltipContent>
-              </Tooltip>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <Button
+            className="gap-2 shadow-none"
+            variant="outline"
+            size="sm"
+            nativeButton={false}
+            render={
+              <a href="/resume" target="_blank" rel="noopener noreferrer" />
+            }
+          >
+            <FileTextIcon />
+            Resume (PDF)
+          </Button>
+
+          <ul className="flex flex-wrap gap-2">
+            {SOCIAL_LINKS.map((item) => (
+              <li key={item.name}>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        className="text-foreground/80 shadow-none [&_svg:not([class*='size-'])]:size-4.5"
+                        variant="outline"
+                        size="icon-sm"
+                        nativeButton={false}
+                        render={
+                          <a
+                            href={addQueryParams(item.href, UTM_PARAMS)}
+                            target="_blank"
+                            rel="noopener"
+                          >
+                            {SOCIAL_ICONS[item.name]}
+                            <span className="sr-only">{item.title}</span>
+                          </a>
+                        }
+                      />
+                    }
+                  />
+                  <TooltipContent>
+                    {item.title} ({item.handle})
+                  </TooltipContent>
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
+        </div>
       </PanelContent>
     </Panel>
   )

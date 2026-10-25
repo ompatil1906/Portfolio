@@ -21,6 +21,8 @@ export type User = {
   emailB64: string
   /** Personal/homepage URL */
   website: string
+  /** Resume or CV URL */
+  resumeUrl?: string
   /** Primary/current role shown on profile */
   jobTitle: string
   /** Short value-proposition headline shown in the hero */

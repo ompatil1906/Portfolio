@@ -13,6 +13,7 @@ ${USER.about.trim()}
 - Display Name: ${USER.displayName}
 - Location: ${USER.address}
 - Website: ${USER.website}
+- Resume: ${USER.resumeUrl || "/resume"}
 
 ## Social Links
 
