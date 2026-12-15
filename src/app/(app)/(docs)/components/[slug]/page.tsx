@@ -207,9 +207,11 @@ export default async function Page({
                         href="https://www.npmjs.com/package/@heyompatil/ui"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="View @heyompatil/ui on npm"
                       >
                         <NpmIcon className="size-3.5 fill-current" />
+                        <span className="sr-only">
+                          View @heyompatil/ui on npm
+                        </span>
                       </a>
                     }
                   />
@@ -240,11 +242,11 @@ export default async function Page({
                       size="icon-sm"
                       nativeButton={false}
                       render={
-                        <Link
-                          href={`/components/${previous.slug}`}
-                          aria-label="Previous Component"
-                        >
+                        <Link href={`/components/${previous.slug}`}>
                           <ArrowLeftIcon />
+                          <span className="sr-only">
+                            Previous component: {previous.metadata.title}
+                          </span>
                         </Link>
                       }
                     />
@@ -271,11 +273,11 @@ export default async function Page({
                       size="icon-sm"
                       nativeButton={false}
                       render={
-                        <Link
-                          href={`/components/${next.slug}`}
-                          aria-label="Next component"
-                        >
+                        <Link href={`/components/${next.slug}`}>
                           <ArrowRightIcon />
+                          <span className="sr-only">
+                            Next component: {next.metadata.title}
+                          </span>
                         </Link>
                       }
                     />

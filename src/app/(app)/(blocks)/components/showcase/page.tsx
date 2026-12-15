@@ -107,9 +107,9 @@ export default function ComponentsShowcasePage() {
                 size="icon-sm"
                 nativeButton={false}
                 render={<Link href="/components" />}
-                aria-label="List"
               >
                 <Grip />
+                <span className="sr-only">Component list</span>
               </Button>
             }
           />

@@ -77,9 +77,9 @@ export function ProjectItem({
                   href={addQueryParams(project.link, UTM_PARAMS)}
                   target="_blank"
                   rel="noopener"
-                  aria-label="Open project"
                 >
                   <LinkIcon className="pointer-events-none size-4" />
+                  <span className="sr-only">Open {project.title}</span>
                 </a>
               }
             />

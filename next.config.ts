@@ -1,5 +1,7 @@
 import type { NextConfig } from "next"
 
+import { PRODUCTION_SITE_URL } from "./src/config/site-url"
+
 /**
  * Component slugs that used to also render under /blog/<slug> (a shared MDX
  * pool) and were indexed there. After splitting content into category folders
@@ -104,26 +106,63 @@ const nextConfig: NextConfig = {
           },
         }
       : undefined,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Content-Security-Policy",
+            // Same-origin block previews work without request-time nonces.
+            value:
+              "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",
+          },
+        ],
+      },
+      ...["/resume", "/cv", "/Resume/Om_Resume.pdf"].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Link",
+            value: `<${PRODUCTION_SITE_URL}/resume>; rel="canonical"`,
+          },
+        ],
+      })),
+    ]
+  },
   async redirects() {
     return [
       {
         source: "/:section(blog|components)/writing-effect-inspired-by-apple",
-        destination: "/:section/apple-hello-effect",
+        destination: "/components/apple-hello-effect",
         permanent: true,
       },
       {
         source: "/:section(blog|components)/work-experience",
-        destination: "/:section/work-experience-component",
+        destination: "/components/work-experience-component",
         permanent: true,
       },
       {
         source: "/:section(blog|components)/theme-switcher-component",
-        destination: "/:section/theme-switcher",
+        destination: "/components/theme-switcher",
         permanent: true,
       },
       {
-        source: "/wall-of-love",
-        destination: "/testimonials",
+        source: "/:page(wall-of-love|testimonials)",
+        destination: "/#trusted-by",
+        permanent: true,
+      },
+      {
+        source: "/blog",
+        destination: "/components",
+        permanent: true,
+      },
+      {
+        source: "/blog/rss",
+        destination: "/components/rss",
         permanent: true,
       },
       // Merged into one document, like the Recognition section on the home page.
@@ -165,12 +204,12 @@ const nextConfig: NextConfig = {
       {
         source: "/resume.pdf",
         destination: "/resume",
-        permanent: false,
+        permanent: true,
       },
       {
         source: "/cv.pdf",
-        destination: "/cv",
-        permanent: false,
+        destination: "/resume",
+        permanent: true,
       },
       ...legacyBlogComponentRedirects,
     ]
@@ -215,7 +254,7 @@ const nextConfig: NextConfig = {
       afterFiles: [
         {
           source: "/rss",
-          destination: "/blog/rss",
+          destination: "/components/rss",
         },
         {
           source: "/registry/rss",

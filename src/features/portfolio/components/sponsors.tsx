@@ -51,24 +51,21 @@ export function Sponsors() {
               <SponsorItem
                 className="min-h-22.5 [&_svg]:w-full [&_svg]:max-w-75 [&_svg]:shrink-0"
                 href={addQueryParams(item.url, UTM_PARAMS)}
-                aria-label={`${item.name} logo`}
               >
                 <item.logo aria-hidden />
+                <span className="sr-only">{item.name}</span>
               </SponsorItem>
             </ListItem>
           ))}
 
           <ListItem>
-            <SponsorItem
-              className="h-full min-h-22.5"
-              href={SPONSORSHIP_URL}
-              aria-label="Sponsor my work"
-            >
+            <SponsorItem className="h-full min-h-22.5" href={SPONSORSHIP_URL}>
               <PlusIcon
                 className="flex size-full items-center justify-center text-muted-foreground"
                 size={24}
                 aria-hidden
               />
+              <span className="sr-only">Sponsor Om Patil’s work</span>
             </SponsorItem>
           </ListItem>
         </ul>

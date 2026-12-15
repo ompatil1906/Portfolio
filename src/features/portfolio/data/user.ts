@@ -1,3 +1,4 @@
+import { PRODUCTION_SITE_URL } from "@/config/site-url"
 import type { User } from "@/features/portfolio/types/user"
 
 const GITHUB_AVATAR = "https://avatars.githubusercontent.com/u/162890913?v=4"
@@ -20,7 +21,7 @@ export const USER: User = {
   address: "Pune, Maharashtra, India",
   phoneNumberB64: "KzkxNzQzNjA4Mzc5MA==", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   emailB64: "cGF0aWxvbTE5MDZAZ21haWwuY29t", // patilom1906@gmail.com
-  website: "https://heyompatil.me",
+  website: PRODUCTION_SITE_URL,
   resumeUrl: "/resume",
   jobTitle: "AI Engineer, GenAI & Agentic Systems",
   jobs: [

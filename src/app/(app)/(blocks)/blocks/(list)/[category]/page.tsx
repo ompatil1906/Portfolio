@@ -30,7 +30,7 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = item.title
+  const title = `${item.title} UI blocks`
   const description = item.description
 
   const categoryUrl = `/blocks/${item.name}`
@@ -39,6 +39,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    ...(getBlocks(category).length === 0 && {
+      robots: { index: false, follow: true },
+    }),
     alternates: {
       canonical: categoryUrl,
     },

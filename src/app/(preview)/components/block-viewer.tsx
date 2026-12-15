@@ -297,7 +297,6 @@ function BlockViewerToolbar() {
                 })}
                 target="_blank"
                 rel="noopener"
-                aria-label="Open in New Tab"
                 onClick={() =>
                   trackEvent({
                     name: "block_viewer_open_preview",
@@ -306,6 +305,7 @@ function BlockViewerToolbar() {
                 }
               >
                 <FullScreenIcon className="size-4" />
+                <span className="sr-only">Open block preview in a new tab</span>
               </a>
             }
           />

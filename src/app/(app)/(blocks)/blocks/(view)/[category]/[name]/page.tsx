@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/tooltip"
 import { CarbonAds } from "@/components/carbon-ads"
 import { BlockDisplay } from "@/app/(preview)/components/block-display"
+import { getBlocks } from "@/features/blocks/data/blocks"
 import { DocKeyboardShortcuts } from "@/features/doc/components/doc-keyboard-shortcuts"
 import { DocShareMenu } from "@/features/doc/components/doc-share-menu"
 
@@ -49,8 +50,16 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = item.name
-  const description = item.description
+  const blockTitle = getBlocks(category).find(
+    (block) => block.name === name
+  )?.title
+  const title = `${blockTitle ?? item.name} UI block`
+  const description = [
+    item.description,
+    "Preview the React block and install it with the shadcn CLI.",
+  ]
+    .filter(Boolean)
+    .join(" ")
 
   const blockUrl = `/blocks/${category}/${item.name}`
   const ogImage = getSocialCardPath("registry", item.name)
@@ -127,6 +136,9 @@ export default async function BlockViewPage({
   )
 
   const categoryItem = blockCategories.find((c) => c.name === category)
+  const blockTitle = getBlocks(category).find(
+    (block) => block.name === name
+  )?.title
 
   const item = await getCachedRegistryItem(name)
 
@@ -191,11 +203,9 @@ export default async function BlockViewPage({
                     size="icon-sm"
                     nativeButton={false}
                     render={
-                      <Link
-                        href={`/blocks/${previous}`}
-                        aria-label="Previous Block"
-                      >
+                      <Link href={`/blocks/${previous}`}>
                         <ArrowLeftIcon />
+                        <span className="sr-only">Previous block</span>
                       </Link>
                     }
                   />
@@ -222,8 +232,9 @@ export default async function BlockViewPage({
                     size="icon-sm"
                     nativeButton={false}
                     render={
-                      <Link href={`/blocks/${next}`} aria-label="Next Block">
+                      <Link href={`/blocks/${next}`}>
                         <ArrowRightIcon />
+                        <span className="sr-only">Next block</span>
                       </Link>
                     }
                   />
@@ -246,6 +257,7 @@ export default async function BlockViewPage({
 
       <div className="screen-line-top h-px" />
 
+      <h1 className="sr-only">{blockTitle ?? name} UI block</h1>
       <BlockDisplay name={name} />
     </>
   )

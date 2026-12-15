@@ -1,15 +1,16 @@
 import type { Route } from "next"
 
 import type { NavItem } from "@/types/nav"
+import { SITE_URL } from "@/config/site-url"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://heyompatil.me",
+  url: SITE_URL,
   ogImage: USER.ogImage,
   description:
-    "Om Patil is an AI & Data Science engineer building GenAI and agentic systems — multi-agent research workflows, RAG, LLM triage models, and full-stack AI products. Explore featured projects, research, and experience.",
+    "Om Patil is an AI engineer in Pune building GenAI agents, RAG systems, and full-stack AI products. Explore his projects, research, and experience.",
   keywords: USER.keywords,
 }
 

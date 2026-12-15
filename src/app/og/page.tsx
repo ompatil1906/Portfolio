@@ -1,7 +1,15 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 
 import { ChanhDaiMark } from "@/components/chanhdai-mark"
 import { USER } from "@/features/portfolio/data/user"
+
+export const metadata: Metadata = {
+  title: "Social card preview",
+  description: "Preview the artwork used when Om Patil’s portfolio is shared.",
+  alternates: { canonical: "/og" },
+  robots: { index: false, follow: true },
+}
 
 export default function OgPage() {
   return (

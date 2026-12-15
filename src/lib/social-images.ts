@@ -3,7 +3,8 @@ import type { Doc } from "@/features/doc/types/document"
 export const SOCIAL_PAGES = {
   blocks: {
     title: "Blocks",
-    description: "Beautifully designed, production-ready.",
+    description:
+      "Browse reusable React and Tailwind CSS blocks for landing pages and apps. Preview each block and install it with the shadcn CLI.",
   },
   bookmarks: {
     title: "Bookmarks",
@@ -12,7 +13,8 @@ export const SOCIAL_PAGES = {
   },
   components: {
     title: "Components",
-    description: "Pixel-perfect, uniquely crafted.",
+    description:
+      "Explore Om Patil’s open-source React UI registry with live examples, source code, and shadcn installation guides.",
   },
   insights: {
     title: "Insights",
@@ -21,7 +23,8 @@ export const SOCIAL_PAGES = {
   },
   showcase: {
     title: "Component Showcase",
-    description: "Pixel-perfect, uniquely crafted.",
+    description:
+      "Try interactive React component demos, including text effects, navigation, GitHub charts, and testimonials from the UI registry.",
   },
   sponsors: {
     title: "Sponsors",

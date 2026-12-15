@@ -201,9 +201,9 @@ export function SiteFooterCad() {
           <Link
             href="/"
             className="mr-auto text-muted-foreground transition-[color] hover:text-foreground"
-            aria-label="Home"
           >
             <ChanhDaiMark className="h-4" />
+            <span className="sr-only">Om Patil home</span>
           </Link>
 
           <a
@@ -211,9 +211,9 @@ export function SiteFooterCad() {
             href={xLink.href}
             target="_blank"
             rel="noopener"
-            aria-label="X Profile"
           >
             <XIcon className="size-4" />
+            <span className="sr-only">Om Patil on X</span>
           </a>
 
           <Separator
@@ -226,9 +226,9 @@ export function SiteFooterCad() {
             href={githubLink.href}
             target="_blank"
             rel="noopener"
-            aria-label="GitHub Profile"
           >
             <GitHubIcon className="size-4" />
+            <span className="sr-only">Om Patil on GitHub</span>
           </a>
 
           <Separator
@@ -241,9 +241,9 @@ export function SiteFooterCad() {
             href={linkedinLink.href}
             target="_blank"
             rel="noopener"
-            aria-label="LinkedIn Profile"
           >
             <LinkedInIcon className="size-4" />
+            <span className="sr-only">Om Patil on LinkedIn</span>
           </a>
 
           <Separator
@@ -259,9 +259,9 @@ export function SiteFooterCad() {
             }
             target="_blank"
             rel="noopener"
-            aria-label="DMCA.com Protection Status"
           >
             <DmcaIcon className="h-4 w-auto" />
+            <span className="sr-only">DMCA.com protection status</span>
           </a>
         </div>
       </div>

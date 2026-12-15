@@ -53,10 +53,10 @@ export function PhoneItem({ phoneNumberB64 }: PhoneItemProps) {
       <IntroItemContent className="flex">
         <IntroItemLink
           id={id}
-          href={isClient ? `tel:${phoneNumberDecoded}` : ""}
+          href={isClient ? `tel:${phoneNumberDecoded}` : undefined}
           suppressHydrationWarning
         >
-          {isClient ? phoneNumberFormatted : ""}
+          {isClient ? phoneNumberFormatted : "Call Om Patil"}
         </IntroItemLink>
       </IntroItemContent>
 

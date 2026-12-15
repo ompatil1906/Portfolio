@@ -52,10 +52,10 @@ export function EmailItem({ emailB64 }: EmailItemProps) {
       <IntroItemContent className="flex">
         <IntroItemLink
           id={id}
-          href={isClient ? `mailto:${emailDecoded}` : ""}
+          href={isClient ? `mailto:${emailDecoded}` : undefined}
           suppressHydrationWarning
         >
-          {isClient ? emailDecoded : ""}
+          {isClient ? emailDecoded : "Email Om Patil"}
         </IntroItemLink>
       </IntroItemContent>
 

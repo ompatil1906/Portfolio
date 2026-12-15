@@ -7,6 +7,8 @@ import { Game } from "./game"
 
 export const metadata: Metadata = {
   title: "Daikanoid",
+  description:
+    "Play Daikanoid, a browser-based brick breaker built into Om Patil’s portfolio. Open it on desktop to play.",
   alternates: {
     canonical: "/game",
   },

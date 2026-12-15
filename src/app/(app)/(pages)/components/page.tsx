@@ -209,9 +209,9 @@ export default function Page() {
                   size="icon-sm"
                   nativeButton={false}
                   render={<Link href="/components/showcase" />}
-                  aria-label="Showcase"
                 >
                   <LayoutDashboard />
+                  <span className="sr-only">Component showcase</span>
                 </Button>
               }
             />

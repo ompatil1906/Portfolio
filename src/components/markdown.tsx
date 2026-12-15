@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm"
 
 import { UTM_PARAMS } from "@/config/site"
 import { rehypeAddQueryParams } from "@/lib/rehype-add-query-params"
+import { rehypeInternalLinks } from "@/lib/rehype-internal-links"
 
 export function Markdown(props: React.ComponentProps<typeof MarkdownAsync>) {
   return (
@@ -12,6 +13,7 @@ export function Markdown(props: React.ComponentProps<typeof MarkdownAsync>) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[
         rehypeRaw,
+        rehypeInternalLinks,
         [rehypeExternalLinks, { target: "_blank", rel: "nofollow noopener" }],
         [rehypeAddQueryParams, UTM_PARAMS],
       ]}

@@ -14,8 +14,9 @@ export default function BrandAssetsMenuDemo() {
         brandGuidelinesURL="https://heyompatil.me/components/brand-assets-menu"
         brandAssetsURL="/icon.svg"
       >
-        <Link href="/" aria-label="Home" className="inline-flex cursor-pointer">
+        <Link href="/" className="inline-flex cursor-pointer">
           <OPMark className="h-8 text-foreground" />
+          <span className="sr-only">Om Patil home</span>
         </Link>
       </BrandAssetsMenu>
 

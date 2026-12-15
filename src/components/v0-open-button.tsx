@@ -21,9 +21,9 @@ export function OpenInV0Button({
           href={`https://v0.app/chat/api/open?url=${url}`}
           target="_blank"
           rel="noopener"
-          aria-label="Open in v0"
         >
           <V0Icon className="size-5" />
+          <span className="sr-only">Open in v0</span>
         </a>
       }
       {...props}

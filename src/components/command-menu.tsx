@@ -195,7 +195,7 @@ const OTHER_LINK_ITEMS: CommandLinkItem[] = [
   },
   {
     title: "RSS Feed",
-    href: "/rss",
+    href: "/components/rss",
     kind: "link",
     icon: <RssIcon />,
     openInNewTab: true,

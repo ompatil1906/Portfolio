@@ -19,7 +19,10 @@ export function BlockItem({
   const category = block.categories?.[0]
 
   return (
-    <div className="group/block relative flex h-full flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent-muted">
+    <div
+      id={block.name}
+      className="group/block relative flex h-full scroll-mt-16 flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent-muted"
+    >
       {Mockup && (
         <div className="relative select-none [--image-radius:var(--radius-xl)]">
           <MockupFrame className="rounded-(--image-radius)">

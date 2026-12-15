@@ -126,18 +126,18 @@ export function ComponentPreviewTabs({
                           className="size-7 rounded-[5px] border-none"
                           variant="ghost"
                           size="icon-sm"
-                          aria-label="Customize"
                           nativeButton={false}
                           render={
                             <a
                               href={customizeUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                            >
-                              <Settings2 />
-                            </a>
+                            />
                           }
-                        />
+                        >
+                          <Settings2 />
+                          <span className="sr-only">Customize component</span>
+                        </Button>
                       }
                     />
                     <TooltipContent>Customize</TooltipContent>

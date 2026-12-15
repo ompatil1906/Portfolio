@@ -119,7 +119,6 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     "@type": "ProfilePage",
     "@id": absoluteUrl("/"),
     dateCreated: new Date(USER.dateCreated).toISOString(),
-    dateModified: new Date().toISOString(),
     // Reference the Person defined in the WebSite node (rendered globally in
     // the root layout) so both blocks resolve to the same entity.
     mainEntity: { "@id": JSON_LD_ID.person },
