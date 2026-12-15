@@ -86,8 +86,6 @@ const getCachedHealth = unstable_cache(
     return healthSchema.safeParse(registry?.health).data ?? null
   },
   ["registry-health"],
-  // Same interval as the header's GitHub stars, so the badge never makes the
-  // page regenerate more often than it already does.
   { revalidate: 86400 }
 )
 

@@ -10,6 +10,7 @@ import { LICENSE, SOURCE_CODE_GITHUB_URL, X_HANDLE } from "@/config/site"
 import { getAllBlockStaticParams } from "@/lib/blocks"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { getRegistryItem } from "@/lib/registry"
+import { getSocialCardPath } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -52,7 +53,7 @@ export async function generateMetadata({
   const description = item.description
 
   const blockUrl = `/blocks/${category}/${item.name}`
-  const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+  const ogImage = getSocialCardPath("registry", item.name)
 
   return {
     title,
@@ -92,9 +93,7 @@ function getSoftwareSourceCodeJsonLd(
     "@id": absoluteUrl(blockUrl),
     name: item.name,
     description,
-    image: absoluteUrl(
-      `/og/simple?title=${encodeURIComponent(item.name)}&description=${encodeURIComponent(description)}`
-    ),
+    image: absoluteUrl(getSocialCardPath("registry", item.name)),
     url: absoluteUrl(blockUrl),
     datePublished: item.meta?.createdAt
       ? new Date(item.meta.createdAt).toISOString()

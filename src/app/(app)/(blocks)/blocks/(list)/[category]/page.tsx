@@ -4,6 +4,7 @@ import type { CollectionPage, WithContext } from "schema-dts"
 import { blockCategories } from "@/config/registry"
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
 import { getBlocks } from "@/features/blocks/data/blocks"
@@ -33,7 +34,7 @@ export async function generateMetadata({
   const description = item.description
 
   const categoryUrl = `/blocks/${item.name}`
-  const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+  const ogImage = getSocialCardPath("block-category", item.name)
 
   return {
     title,

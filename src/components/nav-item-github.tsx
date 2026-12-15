@@ -6,14 +6,16 @@ import { GitHubStars } from "@/components/github-stars"
 const getStargazerCount = unstable_cache(
   async () => {
     try {
+      const token = process.env.GITHUB_API_TOKEN
       const response = await fetch(
         `https://api.github.com/repos/${SOURCE_CODE_GITHUB_REPO}`,
         {
           headers: {
             Accept: "application/vnd.github+json",
-            Authorization: `Bearer ${process.env.GITHUB_API_TOKEN}`,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
             "X-GitHub-Api-Version": "2026-03-10",
           },
+          signal: AbortSignal.timeout(5_000),
         }
       )
 
@@ -27,8 +29,9 @@ const getStargazerCount = unstable_cache(
       return 0
     }
   },
-  ["github-stargazer-count"],
-  { revalidate: 86400 } // Cache for 1 day (86400 seconds)
+  // Refresh with each build so the shared header doesn't give every page an ISR timer.
+  ["github-stargazer-count", process.env.BUILD_TIMESTAMP ?? "development"],
+  { revalidate: false }
 )
 
 export async function NavItemGitHub() {

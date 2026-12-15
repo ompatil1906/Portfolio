@@ -4,6 +4,7 @@ import { differenceInCalendarDays, parseISO } from "date-fns"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import {
   PageHeading,
   PageHeadingDescription,
@@ -20,11 +21,8 @@ import {
 } from "@/features/portfolio/components/insights/insights-metrics"
 import { getInsights } from "@/features/portfolio/data/insights"
 
-const title = "Insights"
-const description =
-  "The code is public, and so are the numbers. Visitors, sessions, and views, compared with the previous period."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.insights
+const ogImage = getSocialCardPath("page", "insights")
 
 export const metadata: Metadata = {
   title,

@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next"
 import { blockCategories } from "@/config/registry"
 import { SITE_INFO } from "@/config/site"
 import { getAllBlockStaticParams } from "@/lib/blocks"
+import { getComponentSocialImage, getSocialCardPath } from "@/lib/social-images"
 import { getComponentDocs } from "@/features/doc/data/documents"
 
 export const revalidate = false
@@ -16,9 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ).toISOString(),
     changeFrequency: "monthly",
     priority: 0.8,
-    images: [
-      `${SITE_INFO.url}/og/simple?title=${encodeURIComponent(post.metadata.title)}`,
-    ],
+    images: [new URL(getComponentSocialImage(post), SITE_INFO.url).href],
   }))
 
   const blockCategoryPages: MetadataRoute.Sitemap = blockCategories.map(
@@ -36,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date().toISOString(),
       changeFrequency: "monthly",
       priority: 0.7,
-      images: [`${SITE_INFO.url}/og/simple?title=${encodeURIComponent(name)}`],
+      images: [`${SITE_INFO.url}${getSocialCardPath("registry", name)}`],
     })
   )
 

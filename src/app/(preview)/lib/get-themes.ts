@@ -9,10 +9,9 @@ import { getTweakcnThemes } from "./tweakcn"
 
 const getCachedTweakcnThemes = unstable_cache(
   getTweakcnThemes,
-  ["tweakcn-themes"],
-  {
-    revalidate: 60 * 60 * 24, // 24 hours
-  }
+  // Theme options are build data. A timed refresh would regenerate each iframe.
+  ["tweakcn-themes", process.env.BUILD_TIMESTAMP ?? "development"],
+  { revalidate: false }
 )
 
 export const getCachedThemes = cache(

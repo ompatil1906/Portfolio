@@ -4,6 +4,7 @@ import { Grip, LayoutDashboard } from "lucide-react"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -44,10 +45,8 @@ import WorkExperienceDemo from "@/registry/examples/work-experience-demo"
 
 import { GridItem } from "./grid-item"
 
-const title = "Component Showcase"
-const description = "Pixel-perfect, uniquely crafted."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.showcase
+const ogImage = getSocialCardPath("page", "showcase")
 
 export const metadata: Metadata = {
   title,

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import {
   PageHeading,
   PageHeadingTagline,
@@ -10,10 +11,8 @@ import {
 import { TimescaleIntroScroll } from "@/registry/components/timescale"
 import { Timeline } from "@/features/portfolio/components/timeline"
 
-const title = "Timeline"
-const description = "A life in milestones."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.timeline
+const ogImage = getSocialCardPath("page", "timeline")
 
 export const metadata: Metadata = {
   title,

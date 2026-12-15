@@ -9,6 +9,7 @@ import { JSON_LD_ID } from "@/config/json-ld"
 import { registryConfig } from "@/config/registry"
 import { UTM_PARAMS, X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -41,10 +42,8 @@ import {
   ComponentItemTitle,
 } from "./component-item"
 
-const title = "Components"
-const description = "Pixel-perfect, uniquely crafted."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.components
+const ogImage = getSocialCardPath("page", "components")
 
 export const metadata: Metadata = {
   title,

@@ -5,6 +5,7 @@ import type { CollectionPage, WithContext } from "schema-dts"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import {
   PageHeading,
@@ -23,11 +24,8 @@ import {
   type BookmarkListEntry,
 } from "@/features/bookmark/types"
 
-const title = "Bookmarks"
-const description =
-  "Hand-picked articles, courses, books, and references worth your time."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.bookmarks
+const ogImage = getSocialCardPath("page", "bookmarks")
 
 export const metadata: Metadata = {
   title,

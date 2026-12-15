@@ -4,6 +4,7 @@ import type { CollectionPage, WithContext } from "schema-dts"
 import { JSON_LD_ID } from "@/config/json-ld"
 import { X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
 import { getBlocks } from "@/features/blocks/data/blocks"
@@ -11,10 +12,8 @@ import { getBlocks } from "@/features/blocks/data/blocks"
 export const dynamic = "force-static"
 export const revalidate = false
 
-const title = "Blocks"
-const description = "Beautifully designed, production-ready."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.blocks
+const ogImage = getSocialCardPath("page", "blocks")
 
 export const metadata: Metadata = {
   title,

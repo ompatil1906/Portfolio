@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { X_HANDLE } from "@/config/site"
 import { getRegistryItem } from "@/lib/registry"
+import { getSocialCardPath } from "@/lib/social-images"
 import { cn } from "@/lib/utils"
 import { Index } from "@/registry/__index__"
 import { PreviewProvider } from "@/app/(preview)/components/preview-provider"
@@ -49,7 +50,7 @@ export async function generateMetadata({
   const description = item.description
 
   const blockUrl = `/preview/${item.name}`
-  const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+  const ogImage = getSocialCardPath("registry", item.name)
 
   return {
     title,

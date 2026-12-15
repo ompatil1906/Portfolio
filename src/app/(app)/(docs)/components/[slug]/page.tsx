@@ -6,8 +6,14 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { SoftwareSourceCode, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
-import { LICENSE, SOURCE_CODE_GITHUB_URL, X_HANDLE } from "@/config/site"
+import {
+  LICENSE,
+  SITE_INFO,
+  SOURCE_CODE_GITHUB_URL,
+  X_HANDLE,
+} from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getComponentSocialImage } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -56,12 +62,10 @@ export async function generateMetadata({
     return notFound()
   }
 
-  const { title, description, image, createdAt, updatedAt } = doc.metadata
+  const { title, description, createdAt, updatedAt } = doc.metadata
 
   const postUrl = `/components/${doc.slug}`
-  const ogImage =
-    (image && !image.includes("chanhdai.com") ? image : null) ||
-    `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+  const ogImage = getComponentSocialImage(doc)
 
   return {
     title,
@@ -99,13 +103,7 @@ function getSoftwareSourceCodeJsonLd(
     "@id": absoluteUrl(`/components/${doc.slug}`),
     name: doc.metadata.title,
     description: doc.metadata.description,
-    image:
-      (doc.metadata.image && !doc.metadata.image.includes("chanhdai.com")
-        ? doc.metadata.image
-        : null) ||
-      absoluteUrl(
-        `/og/simple?title=${encodeURIComponent(doc.metadata.title)}&description=${encodeURIComponent(doc.metadata.description)}`
-      ),
+    image: new URL(getComponentSocialImage(doc), SITE_INFO.url).href,
     url: absoluteUrl(`/components/${doc.slug}`),
     datePublished: new Date(doc.metadata.createdAt).toISOString(),
     dateModified: new Date(doc.metadata.updatedAt).toISOString(),

@@ -4,6 +4,7 @@ import { CheckIcon } from "lucide-react"
 
 import { SPONSORSHIP_URL, UTM_PARAMS, X_HANDLE } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
+import { getSocialCardPath, SOCIAL_PAGES } from "@/lib/social-images"
 import { cn } from "@/lib/utils"
 import {
   PageHeading,
@@ -21,11 +22,8 @@ import type {
 } from "@/features/sponsor/types"
 import { SPONSOR_TIERS } from "@/features/sponsor/types"
 
-const title = "Sponsors"
-const description =
-  "Back the open-source work. Every sponsorship buys time to fix bugs, ship features, and keep the projects free for everyone."
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
+const { title, description } = SOCIAL_PAGES.sponsors
+const ogImage = getSocialCardPath("page", "sponsors")
 
 export const metadata: Metadata = {
   title,
