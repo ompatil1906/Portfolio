@@ -84,12 +84,18 @@ ${skills}${description}`
   if (PUBLICATIONS.length > 0) {
     sections.push(`## Research & Publications
 ${PUBLICATIONS.map((res) => {
+  const details = [
+    `Authors: ${res.authors.join(", ")}`,
+    `Venue: ${res.venue} (${res.volume})`,
+    `Date: ${res.date}`,
+    res.doi && `DOI: ${res.doi}`,
+    `Paper URL: ${res.link}`,
+  ]
+    .filter(Boolean)
+    .join("\n")
+
   return `### ${res.title}
-Authors: ${res.authors.join(", ")}
-Venue: ${res.venue} (${res.volume})
-Date: ${res.date}
-DOI: ${res.doi}
-Paper URL: ${res.link}
+${details}
 
 ${res.abstract.trim()}`
 }).join("\n\n")}

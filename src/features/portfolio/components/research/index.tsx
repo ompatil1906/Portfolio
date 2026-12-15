@@ -92,14 +92,16 @@ function PublicationItem({ publication }: { publication: Publication }) {
         </div>
 
         <div className="flex flex-wrap gap-4 text-sm">
-          <a
-            className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
-            href={`https://doi.org/${publication.doi}`}
-            target="_blank"
-            rel="noopener"
-          >
-            DOI <ArrowUpRightIcon className="size-3.5" />
-          </a>
+          {publication.doi && (
+            <a
+              className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
+              href={`https://doi.org/${publication.doi}`}
+              target="_blank"
+              rel="noopener"
+            >
+              DOI <ArrowUpRightIcon className="size-3.5" />
+            </a>
+          )}
           <a
             className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
             href={publication.pdf}

@@ -16,6 +16,7 @@ export const EXPERIENCES: Experience[] = [
         title: "Head of AI Technology",
         employmentPeriod: {
           start: "2025",
+          end: "11.2026",
         },
         employmentType: "Full-time",
         icon: <CodeXmlIcon />,
@@ -37,7 +38,6 @@ export const EXPERIENCES: Experience[] = [
         isExpanded: true,
       },
     ],
-    isCurrentEmployer: true,
   },
   {
     id: "viksithub",

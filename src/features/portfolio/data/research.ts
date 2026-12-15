@@ -11,7 +11,7 @@ export type Publication = {
   /** Publication date in ISO "YYYY-MM-DD" format. */
   date: string
   /** Digital Object Identifier, without the URL prefix. */
-  doi: string
+  doi?: string
   /** Canonical landing page for the paper. */
   link: string
   /** Direct PDF URL. */
@@ -21,6 +21,19 @@ export type Publication = {
 }
 
 export const PUBLICATIONS: Publication[] = [
+  {
+    id: "ijcrt-helpiq-multi-agent-support",
+    title:
+      "HelpIQ: An Autonomous Multi-Agent AI Platform for Intelligent Customer Support Ticket Resolution",
+    authors: ["Rajdeep Sawant", "Om Patil", "Kamlesh Wattamwar", "Satish Kale"],
+    venue: "International Journal of Creative Research Thoughts (IJCRT)",
+    volume: "Vol. 14, Issue 11, pp. f42–f53",
+    date: "2026-11-01",
+    link: "https://www.ijcrt.org/viewpaperforall.php?paper=IJCRT2611515",
+    pdf: "https://ijcrt.org/paperdownload.php?paper=IJCRT2611515",
+    abstract:
+      "Presents HelpIQ, an autonomous multi-agent AI platform for resolving customer support tickets through four cooperating agents — Triage, Retrieval (RAG), Resolution, and a deterministic Safety Guardrail Agent — with FastAPI orchestration, human-in-the-loop oversight, RBAC, multi-tenant isolation, and real-time WebSocket monitoring.",
+  },
   {
     id: "ijcrt-side-channel-defenses",
     title:
