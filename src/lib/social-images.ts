@@ -2,38 +2,39 @@ import type { Doc } from "@/features/doc/types/document"
 
 export const SOCIAL_PAGES = {
   blocks: {
-    title: "Blocks",
+    title: "React and Tailwind CSS blocks",
     description:
       "Browse reusable React and Tailwind CSS blocks for landing pages and apps. Preview each block and install it with the shadcn CLI.",
   },
   bookmarks: {
-    title: "Bookmarks",
+    title: "Design and development bookmarks",
     description:
-      "Hand-picked articles, courses, books, and references worth your time.",
+      "Browse Om Patil’s bookmarks on React, interface design, web animation, and design engineering, including articles, courses, and reference guides.",
   },
   components: {
-    title: "Components",
+    title: "React UI component registry",
     description:
       "Explore Om Patil’s open-source React UI registry with live examples, source code, and shadcn installation guides.",
   },
   insights: {
-    title: "Insights",
+    title: "Portfolio traffic insights",
     description:
       "The code is public, and so are the numbers. Visitors, sessions, and views, compared with the previous period.",
   },
   showcase: {
-    title: "Component Showcase",
+    title: "Interactive React component demos",
     description:
       "Try interactive React component demos, including text effects, navigation, GitHub charts, and testimonials from the UI registry.",
   },
   sponsors: {
-    title: "Sponsors",
+    title: "Open-source sponsors",
     description:
       "Back the open-source work. Every sponsorship buys time to fix bugs, ship features, and keep the projects free for everyone.",
   },
   timeline: {
-    title: "Timeline",
-    description: "A life in milestones.",
+    title: "AI engineering and career timeline",
+    description:
+      "Follow Om Patil’s AI engineering career from his studies and internships to founding ViksitHub and winning the National Level AI Summit.",
   },
 } as const
 

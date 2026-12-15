@@ -9,6 +9,8 @@ import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
 import { getBlocks } from "@/features/blocks/data/blocks"
 
+import { BlocksListing } from "./blocks-listing"
+
 export const dynamic = "force-static"
 export const revalidate = false
 
@@ -66,7 +68,7 @@ export default function BlocksPage() {
   const blocks = getBlocks()
 
   return (
-    <>
+    <BlocksListing title={title}>
       <JsonLdScript data={getCollectionPageJsonLd(blocks)} />
 
       <JsonLdScript
@@ -83,7 +85,7 @@ export default function BlocksPage() {
       />
 
       <BlockList blocks={blocks} showAds />
-    </>
+    </BlocksListing>
   )
 }
 

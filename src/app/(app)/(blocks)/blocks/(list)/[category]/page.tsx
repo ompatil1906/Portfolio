@@ -9,6 +9,8 @@ import { absoluteUrl } from "@/lib/utils"
 import { BlockList } from "@/features/blocks/components/block-list"
 import { getBlocks } from "@/features/blocks/data/blocks"
 
+import { BlocksListing } from "../blocks-listing"
+
 export const revalidate = false
 export const dynamic = "force-static"
 export const dynamicParams = false
@@ -105,7 +107,9 @@ export default async function BlocksPage({
   const categoryItem = blockCategories.find((item) => item.name === category)
 
   return (
-    <>
+    <BlocksListing
+      title={categoryItem ? `${categoryItem.title} UI blocks` : "UI blocks"}
+    >
       {categoryItem && (
         <JsonLdScript data={getCollectionPageJsonLd(categoryItem, blocks)} />
       )}
@@ -128,7 +132,7 @@ export default async function BlocksPage({
       />
 
       <BlockList blocks={blocks} showAds />
-    </>
+    </BlocksListing>
   )
 }
 

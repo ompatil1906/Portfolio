@@ -35,6 +35,12 @@ const SITE_TITLE = "heyompatil.me"
 
 const SITE_SUBTITLE = packageJson.description
 
+const PORTFOLIO_LINKS = [
+  { href: "/timeline", label: "Career timeline" },
+  { href: "/bookmarks", label: "Design and development bookmarks" },
+  { href: "/insights", label: "Portfolio traffic insights" },
+] as const
+
 /** Footer laid out as the title block of a technical drawing. */
 export function SiteFooterCad() {
   const xLink = SOCIAL.x
@@ -168,6 +174,22 @@ export function SiteFooterCad() {
                     index.md
                   </a>
                 </li>
+              </ul>
+            </Field>
+
+            <Field className="col-span-2" label="Explore the portfolio">
+              <ul className="flex flex-col gap-0.5">
+                {PORTFOLIO_LINKS.map(({ href, label }) => (
+                  <li key={href}>
+                    <Link
+                      className="link-underline"
+                      href={href}
+                      prefetch={false}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </Field>
 

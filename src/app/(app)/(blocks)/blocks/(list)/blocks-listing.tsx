@@ -6,18 +6,18 @@ import {
 
 import { BlocksNav } from "./blocks-nav"
 
-export default function BlocksLayout({
+export function BlocksListing({
   children,
+  title,
 }: {
   children: React.ReactNode
+  title: string
 }) {
   return (
     <>
       <PageHeading>
         <PageHeadingTagline>Blocks</PageHeadingTagline>
-        <PageHeadingTitle>
-          Beautifully designed, production-ready.
-        </PageHeadingTitle>
+        <PageHeadingTitle>{title}</PageHeadingTitle>
       </PageHeading>
 
       <div className="flex h-4" />

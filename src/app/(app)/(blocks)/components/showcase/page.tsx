@@ -94,7 +94,7 @@ export default function ComponentsShowcasePage() {
 
       <PageHeading>
         <PageHeadingTagline>Component Showcase</PageHeadingTagline>
-        <PageHeadingTitle>Pixel-perfect, uniquely crafted.</PageHeadingTitle>
+        <PageHeadingTitle>{title}</PageHeadingTitle>
       </PageHeading>
 
       <div className="flex items-center justify-end gap-1 p-1">

@@ -136,7 +136,7 @@ export default function Page() {
       <div>
         <PageHeading>
           <PageHeadingTagline>Components</PageHeadingTagline>
-          <PageHeadingTitle>Pixel-perfect, uniquely crafted.</PageHeadingTitle>
+          <PageHeadingTitle>{title}</PageHeadingTitle>
           <PageHeadingDescription>
             A collection of {allComponents.length} crafted UI components,
             micro-interactions, and visual effects for React and Next.js.

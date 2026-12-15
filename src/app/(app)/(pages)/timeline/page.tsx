@@ -56,7 +56,7 @@ export default function TimelinePage() {
 
       <PageHeading>
         <PageHeadingTagline>Timeline</PageHeadingTagline>
-        <PageHeadingTitle>A life in milestones.</PageHeadingTitle>
+        <PageHeadingTitle>{title}</PageHeadingTitle>
       </PageHeading>
 
       <div className="h-4" />
