@@ -4,6 +4,7 @@ import {
   Code2,
   Leaf,
   MessagesSquare,
+  Mic,
   Satellite,
   Server,
   ShoppingCart,
@@ -14,7 +15,7 @@ import {
 import type { Project } from "../types/projects"
 
 /**
- * Priority projects first (SupportLM, ViksitHub, Warden), followed by the
+ * Priority projects first (SupportLM, EMMA, ViksitHub, Warden), followed by the
  * featured group and an archive tier. The projects panel shows the first four
  * and expands those flagged with `isExpanded`, so keep the strongest work at
  * the top.
@@ -41,6 +42,31 @@ export const PROJECTS: Project[] = [
 - Honest scope: the reply field can invent amounts (~59%) and next-action accuracy is **56.3%**, so it is a triage aid with a human in the loop, not automated replies.
 - Adapter (~10.6M params) trained with LoRA/PEFT via MLX on a 16 GB Apple Silicon MacBook Air, with the reproducible [triage dataset](https://huggingface.co/datasets/Ompatil19/SupportLM-triage-dataset) public on Hugging Face.`,
     icon: <Bot />,
+    isExpanded: true,
+  },
+  {
+    id: "emma-voice-assistant",
+    title: "EMMA — AI voice assistant",
+    period: {
+      start: "2026",
+      end: "2026",
+    },
+    link: "https://github.com/ompatil1906/EMMA---Enhanced-Medical-Management-Assistant",
+    skills: [
+      "Python",
+      "FastAPI",
+      "LiveKit",
+      "WebRTC",
+      "Deepgram Flux",
+      "ElevenLabs",
+      "Qdrant",
+      "NestJS",
+    ],
+    description: `A browser-based AI voice receptionist prototype for GP practice administration, built as a technical assignment for QuantumLoopAI.
+
+- Streams browser audio over LiveKit WebRTC, transcribes it with Deepgram Flux, and speaks replies with ElevenLabs. The FastAPI WebSocket fallback uses Azure AI Speech.
+- Uses Qdrant retrieval to answer practice-information questions and a deterministic controller to confirm, correct, or cancel requests. Supports call summaries and Jira handoff.`,
+    icon: <Mic />,
     isExpanded: true,
   },
   {

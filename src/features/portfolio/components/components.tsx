@@ -88,7 +88,7 @@ export function Components() {
           variant="secondary"
           size="sm"
           nativeButton={false}
-          render={<Link href="/components" />}
+          render={<Link href="/components" prefetch={false} />}
         >
           All components
           <ArrowRightIcon />

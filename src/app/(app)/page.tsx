@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import type { Metadata } from "next"
 import type { ItemList, ProfilePage, WithContext } from "schema-dts"
 
@@ -15,14 +14,9 @@ import { Experiences } from "@/features/portfolio/components/experiences"
 import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
 import { Hello } from "@/features/portfolio/components/hello"
 import { HeroIntro } from "@/features/portfolio/components/hero-intro"
-import {
-  Insights,
-  InsightsSkeleton,
-} from "@/features/portfolio/components/insights"
-import {
-  OpenSource,
-  OpenSourceSkeleton,
-} from "@/features/portfolio/components/open-source"
+import { HomepageDataProvider } from "@/features/portfolio/components/homepage-data-provider"
+import { Insights } from "@/features/portfolio/components/insights"
+import { OpenSource } from "@/features/portfolio/components/open-source"
 import { Overview } from "@/features/portfolio/components/overview"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { Projects } from "@/features/portfolio/components/projects"
@@ -33,6 +27,7 @@ import { Sponsors } from "@/features/portfolio/components/sponsors"
 import { Support } from "@/features/portfolio/components/support"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { TrustedBy } from "@/features/portfolio/components/trusted-by"
+import { getHomepageSnapshot } from "@/features/portfolio/data/homepage"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { USER } from "@/features/portfolio/data/user"
 
@@ -42,9 +37,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const initialData = await getHomepageSnapshot()
+
   return (
-    <>
+    <HomepageDataProvider initialData={initialData}>
       <JsonLdScript data={getProfilePageJsonLd()} />
       <JsonLdScript data={getProjectsJsonLd()} />
       {CARBON_ADS && <FloatingCarbonAds />}
@@ -69,9 +66,7 @@ export default function HomePage() {
           <Projects />
           <Separator />
 
-          <Suspense fallback={<OpenSourceSkeleton />}>
-            <OpenSource />
-          </Suspense>
+          <OpenSource />
           <Separator />
 
           <Experiences />
@@ -101,15 +96,13 @@ export default function HomePage() {
           <Blocks />
           <Separator />
 
-          <Suspense fallback={<InsightsSkeleton />}>
-            <Insights />
-          </Suspense>
+          <Insights />
           <Separator />
 
           <Sponsors />
         </div>
       </div>
-    </>
+    </HomepageDataProvider>
   )
 }
 

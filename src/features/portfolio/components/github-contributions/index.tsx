@@ -1,20 +1,18 @@
-import { Suspense } from "react"
+"use client"
 
-import { getGitHubContributions } from "@/features/portfolio/data/github-contributions"
+import { useHomepageData } from "@/features/portfolio/components/homepage-data-provider"
 
 import { Panel } from "../panel"
-import { GitHubContributionFallback, GitHubContributionGraph } from "./graph"
+import { GitHubContributionGraph } from "./graph"
 
 export function GitHubContributions() {
-  const contributions = getGitHubContributions()
+  const { contributions } = useHomepageData()
 
   return (
     <Panel className="screen-line-top-border">
       <h2 className="sr-only">GitHub contributions</h2>
 
-      <Suspense fallback={<GitHubContributionFallback />}>
-        <GitHubContributionGraph contributions={contributions} />
-      </Suspense>
+      <GitHubContributionGraph data={contributions} />
     </Panel>
   )
 }

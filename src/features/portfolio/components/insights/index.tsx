@@ -1,5 +1,8 @@
+"use client"
+
 import { format } from "date-fns"
 
+import { useHomepageData } from "@/features/portfolio/components/homepage-data-provider"
 import {
   Panel,
   PanelHeader,
@@ -7,7 +10,6 @@ import {
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { getInsights } from "@/features/portfolio/data/insights"
 
 import { InsightsChart } from "./insights-chart"
 import { InsightsMetrics } from "./insights-metrics"
@@ -15,8 +17,8 @@ import { getPlottedRange } from "./plotted-range"
 
 const ID = "insights"
 
-export async function Insights() {
-  const data = await getInsights()
+export function Insights() {
+  const { insights: data } = useHomepageData()
 
   if (data === null) {
     return null
@@ -43,10 +45,6 @@ export async function Insights() {
       <InsightsChart series={data.series} figureNumber={3} />
     </Panel>
   )
-}
-
-export function InsightsSkeleton() {
-  return <Panel className="h-90.75" />
 }
 
 // Om Patil portfolio

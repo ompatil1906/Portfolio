@@ -1,19 +1,12 @@
 import { addQueryParams } from "@/utils/url"
-import {
-  GitMergeIcon,
-  GitPullRequestClosedIcon,
-  GitPullRequestIcon,
-} from "lucide-react"
+import { GitMergeIcon, GitPullRequestIcon } from "lucide-react"
 
 import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
-import type {
-  GitHubContribution,
-  GitHubContributionState,
-} from "@/registry/lib/get-github-data/github-data"
+import type { OpenSourceContribution } from "@/features/portfolio/data/open-source"
 
 const STATE_META: Record<
-  GitHubContributionState,
+  OpenSourceContribution["state"],
   { label: string; icon: typeof GitPullRequestIcon; className: string }
 > = {
   merged: {
@@ -26,17 +19,12 @@ const STATE_META: Record<
     icon: GitPullRequestIcon,
     className: "text-green-700 dark:text-green-500",
   },
-  closed: {
-    label: "Closed",
-    icon: GitPullRequestClosedIcon,
-    className: "text-red-700 dark:text-red-400",
-  },
 }
 
 export function ContributionItem({
   contribution,
 }: {
-  contribution: GitHubContribution
+  contribution: OpenSourceContribution
 }) {
   const meta = STATE_META[contribution.state]
   const Icon = meta.icon

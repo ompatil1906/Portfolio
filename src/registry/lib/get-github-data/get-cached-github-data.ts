@@ -114,16 +114,18 @@ async function withUpstreamRepos(
  * requests. Throws on failure so the cache layer never stores an error result;
  * callers of `getCachedGithubData` receive `null` instead.
  */
-async function fetchGithubData(username: string): Promise<GitHubData> {
+async function fetchGithubData(
+  username: string,
+  publicOnly: boolean
+): Promise<GitHubData> {
+  const pullRequestQuery = `author:${username} type:pr${publicOnly ? " is:public" : ""}`
   const [repos, issues] = await Promise.all([
     fetchAllPages<RawGitHubRepo>(
       `${GITHUB_API}/users/${username}/repos?per_page=100&sort=updated&type=owner`,
       extractRepoPage
     ),
     fetchAllPages<RawGitHubIssue>(
-      `${GITHUB_API}/search/issues?q=${encodeURIComponent(
-        `author:${username} type:pr`
-      )}&per_page=100&sort=created&order=desc`,
+      `${GITHUB_API}/search/issues?q=${encodeURIComponent(pullRequestQuery)}&per_page=100&sort=created&order=desc`,
       extractIssuePage
     ),
   ])
@@ -144,14 +146,15 @@ const getCachedGithubDataUncached = unstable_cache(
  * data for a full revalidation window.
  */
 export async function getCachedGithubData(
-  username: string
+  username: string,
+  { publicOnly = false }: { publicOnly?: boolean } = {}
 ): Promise<GitHubData | null> {
   if (!username) {
     return null
   }
 
   try {
-    return await getCachedGithubDataUncached(username)
+    return await getCachedGithubDataUncached(username, publicOnly)
   } catch {
     return null
   }

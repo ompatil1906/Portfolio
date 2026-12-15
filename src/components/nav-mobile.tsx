@@ -54,6 +54,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={link.href === "/components" ? false : undefined}
                 aria-current={isActive ? "page" : undefined}
                 className="rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent"
                 onClick={() => handleOpenChange(false)}

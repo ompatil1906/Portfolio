@@ -1,6 +1,9 @@
+"use client"
+
 import type { ReactNode } from "react"
 
 import { CollapsibleList } from "@/components/collapsible-list"
+import { useHomepageData } from "@/features/portfolio/components/homepage-data-provider"
 import {
   Panel,
   PanelHeader,
@@ -8,15 +11,14 @@ import {
   PanelTitleSup,
 } from "@/features/portfolio/components/panel"
 import { PanelTitleCopy } from "@/features/portfolio/components/panel-title-copy"
-import { getOpenSource } from "@/features/portfolio/data/open-source"
 
 import { ContributionItem } from "./contribution-item"
 import { RepoItem } from "./repo-item"
 
 const ID = "open-source"
 
-export async function OpenSource() {
-  const data = await getOpenSource()
+export function OpenSource() {
+  const { openSource: data } = useHomepageData()
 
   if (data === null) {
     return null
@@ -81,8 +83,4 @@ function Group({
       {children}
     </div>
   )
-}
-
-export function OpenSourceSkeleton() {
-  return <Panel className="h-64" />
 }

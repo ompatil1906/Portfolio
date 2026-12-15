@@ -1,9 +1,7 @@
 "use client"
 
-import { use } from "react"
 import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
-import { LoaderIcon } from "lucide-react"
 
 import {
   Tooltip,
@@ -21,13 +19,7 @@ import {
 } from "@/registry/components/contribution-graph"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
-export function GitHubContributionGraph({
-  contributions,
-}: {
-  contributions: Promise<Activity[]>
-}) {
-  const data = use(contributions)
-
+export function GitHubContributionGraph({ data }: { data: Activity[] }) {
   if (data.length === 0) {
     return null
   }
@@ -98,14 +90,6 @@ export function GitHubContributionGraph({
         </ContributionGraphFooter>
       </ContributionGraph>
     </figure>
-  )
-}
-
-export function GitHubContributionFallback() {
-  return (
-    <div className="flex h-45 w-full items-center justify-center">
-      <LoaderIcon className="animate-spin text-muted-foreground" />
-    </div>
   )
 }
 
