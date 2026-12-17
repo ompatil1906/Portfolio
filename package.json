@@ -63,6 +63,7 @@
     "@openpanel/web": "^1.4.1",
     "@rexa-developer/tiks": "^0.1.9",
     "@tabler/icons-react": "^3.42.0",
+    "@vercel/speed-insights": "^2.1.1",
     "@visx/curve": "4.0.1-alpha.0",
     "@visx/event": "4.0.1-alpha.0",
     "@visx/grid": "4.0.1-alpha.0",
