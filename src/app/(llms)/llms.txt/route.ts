@@ -1,6 +1,7 @@
 import { SITE_INFO } from "@/config/site"
-import { getComponentDocs } from "@/features/doc/data/documents"
+import { getBlogPosts, getComponentDocs } from "@/features/doc/data/documents"
 
+const allPosts = getBlogPosts()
 const allComponents = getComponentDocs()
 
 const content = `# Om Patil
@@ -14,9 +15,14 @@ const content = `# Om Patil
 - [Education](${SITE_INFO.url}/education.md): Where I studied, what I focused on, and what I built along the way.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
 - [Recognition](${SITE_INFO.url}/recognition.md): Awards, certifications, and the trademarks and copyrights registered under my name.
+- [Blog](${SITE_INFO.url}/blog.md): Practical playbooks on AI engineering, open source, and shipping software.
 - [Components](${SITE_INFO.url}/components.md): Every registry component, with install instructions.
 - [Blocks](${SITE_INFO.url}/blocks.md): Every registry block, grouped by category, with install instructions.
 - [Bookmarks](${SITE_INFO.url}/bookmarks.md): Articles, courses, books, references, and tools I recommend.
+
+## Blog
+
+${allPosts.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/blog/${item.slug}.md): ${item.metadata.description}`).join("\n")}
 
 ## Components
 

@@ -155,16 +155,6 @@ const nextConfig: NextConfig = {
         destination: "/#trusted-by",
         permanent: true,
       },
-      {
-        source: "/blog",
-        destination: "/components",
-        permanent: true,
-      },
-      {
-        source: "/blog/rss",
-        destination: "/components/rss",
-        permanent: true,
-      },
       // Merged into one document, like the Recognition section on the home page.
       {
         source: "/:doc(awards|certifications|intellectual-property).md",

@@ -1,6 +1,11 @@
 import type { Doc } from "@/features/doc/types/document"
 
 export const SOCIAL_PAGES = {
+  blog: {
+    title: "Blog",
+    description:
+      "Practical playbooks on AI engineering, open source, and shipping software.",
+  },
   blocks: {
     title: "React and Tailwind CSS blocks",
     description:

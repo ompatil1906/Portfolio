@@ -1,6 +1,6 @@
 export type Testimonial = {
   /** URL to the person's profile picture or avatar image */
-  authorAvatar: string
+  authorAvatar?: string
   /** Full display name of the person giving the testimonial */
   authorName: string
   /** Short tagline, title, or description of the person */
@@ -10,7 +10,7 @@ export type Testimonial = {
   /** The testimonial text content or recommendation message */
   quote: string
   /** Date when the testimonial was given (YYYY-MM-DD) */
-  date: string
+  date?: string
   /** Flag to indicate if the testimonial is from a verified user */
   isVerified?: boolean
   /** Flag to indicate if this testimonial should be highlighted as featured */

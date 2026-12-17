@@ -7,6 +7,7 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
 import { Blocks } from "@/features/portfolio/components/blocks"
+import { Blog } from "@/features/portfolio/components/blog"
 import { Components } from "@/features/portfolio/components/components"
 import { Contact } from "@/features/portfolio/components/contact"
 import { Education } from "@/features/portfolio/components/education"
@@ -94,6 +95,9 @@ export default async function HomePage() {
           <Separator />
 
           <Blocks />
+          <Separator />
+
+          <Blog />
           <Separator />
 
           <Insights />

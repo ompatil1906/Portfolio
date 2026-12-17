@@ -6,12 +6,23 @@ import { SITE_INFO } from "@/config/site"
 import { getComponentSocialImage, getSocialCardPath } from "@/lib/social-images"
 import { absoluteUrl } from "@/lib/utils"
 import { getBlocks } from "@/features/blocks/data/blocks"
-import { getComponentDocs } from "@/features/doc/data/documents"
+import { getBlogPosts, getComponentDocs } from "@/features/doc/data/documents"
 
 export const revalidate = false
 export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const posts: MetadataRoute.Sitemap = getBlogPosts().map((post) => ({
+    url: absoluteUrl(`/blog/${post.slug}`),
+    lastModified:
+      toISODateSafe(post.metadata.updatedAt) ??
+      toISODateSafe(post.metadata.createdAt) ??
+      undefined,
+    images: post.metadata.image
+      ? [absoluteUrl(post.metadata.image)]
+      : undefined,
+  }))
+
   const components: MetadataRoute.Sitemap = getComponentDocs().map((post) => ({
     url: absoluteUrl(`/components/${post.slug}`),
     lastModified:
@@ -39,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })
 
   const staticPages = [
+    "/blog",
     "/components",
     "/components/showcase",
     "/blocks",
@@ -59,6 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ],
     },
     ...staticPages.map((path) => ({ url: absoluteUrl(path) })),
+    ...posts,
     ...components,
     ...blocks,
   ]

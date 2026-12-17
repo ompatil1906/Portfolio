@@ -36,6 +36,7 @@ const SITE_TITLE = "heyompatil.me"
 const SITE_SUBTITLE = packageJson.description
 
 const PORTFOLIO_LINKS = [
+  { href: "/blog", label: "Blog" },
   { href: "/timeline", label: "Career timeline" },
   { href: "/bookmarks", label: "Design and development bookmarks" },
   { href: "/insights", label: "Portfolio traffic insights" },

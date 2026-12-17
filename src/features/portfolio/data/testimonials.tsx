@@ -1,5 +1,8 @@
 import type { Testimonial } from "../types/testimonials"
 
+const PORTFOLIO_RELAUNCH =
+  "https://www.linkedin.com/feed/update/urn:li:activity:7538536313784889344/"
+
 export const TESTIMONIALS: Testimonial[] = [
   {
     authorAvatar: "/images/avatars/krupapatil.png",
@@ -9,6 +12,51 @@ export const TESTIMONIALS: Testimonial[] = [
     quote:
       "Congrats on the launch, Om! \u{1F680} It’s refreshing to see a portfolio focused on shipping practical AI products rather than just building quick demos. The inclusion of the 40+ free UI components and blocks is an awesome addition for the dev community. Looking forward to checking out the agentic workflows!",
     date: "2026-10-14",
+    isFeatured: true,
+  },
+  {
+    authorAvatar: "/images/avatars/abhinandan-mishra.jpeg",
+    authorName: "Abhinandan Mishra",
+    authorTagline: "Software Engineer II at project44",
+    url: PORTFOLIO_RELAUNCH,
+    quote: "Great portfolio",
+    isFeatured: true,
+  },
+  {
+    authorAvatar: "/images/avatars/pradeep-bairwa.jpeg",
+    authorName: "Pradeep Bairwa",
+    authorTagline: "Building CLI tools in Python and Rust",
+    url: PORTFOLIO_RELAUNCH,
+    quote:
+      "portfolio dying from too much traffic is the most student success problem ever. congrats, now may the offer letter beat the next limit",
+  },
+  {
+    authorAvatar: "/images/avatars/pradeep-mane.jpeg",
+    authorName: "Dr. Pradeep Mane",
+    authorTagline: "Principal at AISSMS IOIT",
+    url: "https://lnkd.in/p/dKdEg3fb",
+    quote: "Congratulations!",
+  },
+  {
+    authorAvatar: "/images/avatars/vrunda-gandhi.jpeg",
+    authorName: "Vrunda Gandhi",
+    authorTagline: "On LinkedIn",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7522232724427018241/",
+    quote: "well done \u{1F44D}",
+  },
+  {
+    authorAvatar: "/images/avatars/mehul-prajapati.jpeg",
+    authorName: "Mehul Prajapati",
+    authorTagline: "Designer and engineer",
+    url: PORTFOLIO_RELAUNCH,
+    quote: "Good one!!!",
+  },
+  {
+    authorAvatar: "/images/avatars/mohamed-tawfik.jpeg",
+    authorName: "Mohamed Tawfik",
+    authorTagline: "Chief Technology Officer at DMpro",
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7525490670560702464?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7525490670560702464%2C7526292195046268928%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287526292195046268928%2Curn%3Ali%3AugcPost%3A7525490670560702464%29",
+    quote: "congrats on the new component, Om",
   },
   {
     authorAvatar: "/images/avatars/atharvachitambar.jpg",
@@ -63,12 +111,11 @@ export const TESTIMONIALS: Testimonial[] = [
     authorName: "Rajlaxmi",
     authorTagline: "@Rajlaxmi1905 on X",
     url: "https://x.com/Rajlaxmi1905/status/2109391273333522740",
-    quote: "@Om_Patil19 Nice work om👏",
+    quote: "@Om_Patil19 Nice work om\u{1F44F}",
     date: "2026-10-11",
   },
 ]
 
-// Ordered by date descending
 export const TESTIMONIALS_1: Testimonial[] = TESTIMONIALS
 
 // Om Patil portfolio

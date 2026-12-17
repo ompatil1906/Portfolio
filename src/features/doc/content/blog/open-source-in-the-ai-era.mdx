@@ -1,0 +1,180 @@
+---
+title: "Open source in the AI era: my practical plan"
+description: A minimal, practical playbook for shipping merged PRs instead of AI slop — my 5-step workflow, commands, and 4-week personal plan.
+image: /images/blog/open-source-ai-era-cover.jpg
+new: true
+pinned: true
+ads: false
+createdAt: 2026-12-17
+updatedAt: 2026-12-17
+---
+
+<FramedImage
+  src="/images/blog/open-source-ai-era-cover.jpg"
+  alt="GitHub surrounded by open-source AI and developer tooling ecosystems"
+/>
+
+AI made writing code nearly free. It also flooded maintainers with 500-line pull requests that nobody actually ran.
+
+After shipping **25+ merged PRs** across AI/ML, RAG, and developer tooling repositories (`Docling`, `pypdf`, `Inspect AI`, `AutoRound`, `MiniSearch`), the difference between getting merged and getting ignored comes down to one rule:
+
+<Callout title="The core rule">
+  Use AI to compress **reading, reproducing, and testing** — never to skip
+  understanding the diff you ask a maintainer to review.
+</Callout>
+
+## Where AI helps vs. where AI gets you rejected
+
+| Stage          | Use AI for                                   | Never use AI to                              |
+| -------------- | -------------------------------------------- | -------------------------------------------- |
+| Repo discovery | Summarize `CONTRIBUTING.md` and architecture | Mass-comment "can I work on this?"           |
+| Bug triage     | Trace call paths across unfamiliar modules   | Guess root cause without running the repro   |
+| Implementation | Suggest edge cases and minimal patch options | Refactor unrelated files or add abstractions |
+| Verification   | Draft regression test cases from the bug     | Claim tests passed without executing them    |
+| PR description | Tighten wording after you review every line  | Generate generic 6-paragraph summaries       |
+
+## The 5-step contribution loop
+
+<FramedImage
+  src="/images/blog/open-source-workflow.jpg"
+  alt="5-step open-source workflow: Pick Repo, Reproduce Locally, Use AI to Read, Prove with Tests, Minimal Diff PR"
+/>
+
+<Steps>
+
+<Step>Pick a repo with fast feedback, not the highest star count</Step>
+
+Skip hype repos with 600 stale PRs and dead CI. Look for three signals before cloning:
+
+- **Recent merges**: at least 5 merged PRs in the last 14 days.
+- **Responsive triage**: maintainers reply to issues within a week.
+- **Runnable tests**: a local test suite you can run in under 2 minutes.
+
+<Step>Reproduce the bug locally before writing a line of code</Step>
+
+If you cannot trigger the failure on your machine, you are guessing. Turn the GitHub issue into a 10-line reproduction script or failing test first.
+
+<Step>Use AI to read the codebase, not rewrite it</Step>
+
+Point your coding agent at the traceback and ask it to map the exact files and state transitions involved. Read those 2–3 files yourself before accepting any edit.
+
+<Step>Prove the fix with a minimal regression test</Step>
+
+Write a test that **fails on `main`** and **passes with your patch**. Maintainers trust a 15-line regression test far more than a confident explanation.
+
+<Step>Ship the smallest possible diff</Step>
+
+Revert formatting drift, remove extra helper files, and keep your PR focused on one bug or one narrow behavior change.
+
+</Steps>
+
+## Practical command kit
+
+Switch between the three phases I run on every issue:
+
+<Tabs defaultValue="triage">
+
+<TabsList>
+  <TabsTrigger value="triage">1. Triage</TabsTrigger>
+  <TabsTrigger value="reproduce">2. Reproduce</TabsTrigger>
+  <TabsTrigger value="verify">3. Verify</TabsTrigger>
+  <TabsIndicator />
+</TabsList>
+
+<TabsContent value="triage">
+
+Check recent merge velocity and filter issues that actually have a concrete reproduction:
+
+```bash
+# Inspect recent merges and contributor velocity
+git clone --depth=50 https://github.com/<owner>/<repo>.git
+cd <repo>
+git log -n 15 --oneline
+
+# Check open issues with repros using GitHub CLI
+gh issue list --state open --limit 20 --label "bug"
+```
+
+</TabsContent>
+
+<TabsContent value="reproduce">
+
+Isolate the environment, run only the targeted test file, and confirm the failure before touching source files:
+
+```bash
+# Create an isolated branch from up-to-date main
+git checkout -b fix/issue-123-short-slug
+
+# Run only the affected test suite (example: pytest / vitest)
+pytest tests/test_target.py -k "edge_case" -v
+# or
+pnpm vitest run src/path/to/target.test.ts
+```
+
+</TabsContent>
+
+<TabsContent value="verify">
+
+Audit every line of your diff as if you were the maintainer seeing it for the first time:
+
+```bash
+# Inspect exact diff stats and catch stray edits
+git diff --stat
+git diff
+
+# Re-run tests, linter, and typecheck before pushing
+pytest tests/test_target.py -v
+```
+
+</TabsContent>
+
+</Tabs>
+
+## AI slop PR vs. maintainer-ready PR
+
+<FramedImage
+  src="/images/blog/open-source-pr-comparison.jpg"
+  alt="Comparison between an AI Slop PR with a large unreviewed diff and a Maintainer-Ready PR with a focused diff and regression test"
+/>
+
+Before opening a pull request, run this 60-second check on your own branch:
+
+- **Diff size**: Can a maintainer review it in under 3 minutes?
+- **Proof**: Did you run the test before and after your fix?
+- **Scope**: Are zero unrelated lines touched?
+- **Clarity**: Can you explain the root cause in two plain sentences?
+
+## A 4-week personal plan
+
+If you want steady merged PRs alongside college or a full-time job, follow this weekly cadence:
+
+| Week | Goal                           | Concrete output                               |
+| ---- | ------------------------------ | --------------------------------------------- |
+| 1    | Pick 2 target repos            | Local setup working + 2 issues reproduced     |
+| 2    | First bugfix + regression test | 1 small, clean PR opened (under 40 lines)     |
+| 3    | Respond to review fast         | Address feedback in under 24 hours; ship #2   |
+| 4    | Deepen domain ownership        | Pick a non-trivial edge case in the same repo |
+
+## Copy-paste PR description template
+
+Keep your PR notes short, verifiable, and easy to skim:
+
+```markdown
+## Root cause
+
+- `parseConfig()` throws when `timeout` is `0` because the check uses truthiness (`if (!timeout)`) instead of `timeout == null`.
+
+## Fix
+
+- Switched the guard to `timeout == null` in `src/config.ts`.
+- Added a regression test in `tests/config.test.ts` covering `timeout: 0`.
+
+## Verification
+
+- `pnpm vitest run tests/config.test.ts` (failed before fix, 14 passed after fix).
+```
+
+<Callout title="One last principle">
+  One small merged PR with a real test beats ten massive AI-generated drafts.
+  Protect the maintainer’s attention, and your PRs will keep getting merged.
+</Callout>

@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { ArrowRight } from "lucide-react"
+import { useEffect, useId, useRef, useState } from "react"
+import { ChevronDown, ChevronUp, Pause, Play } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -21,20 +21,22 @@ import { TestimonialSpotlight } from "@/registry/components/testimonial-spotligh
 import { Twemoji } from "@/registry/components/twemoji"
 import { SAMPLE_LOGOS } from "@/features/sponsor/data"
 
+import { TESTIMONIALS } from "../data/testimonials"
+import type { Testimonial as TestimonialEntry } from "../types/testimonials"
 import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
 import { Panel } from "./panel"
 
 const ID = "trusted-by"
-
-export type TestimonialType = {
-  authorAvatar: string
-  authorName: string
-  authorTagline: string
-  url: string
-  quote: string
-}
+const FEATURED_TESTIMONIALS = TESTIMONIALS.filter((item) => item.isFeatured)
+const MOVING_TESTIMONIALS = TESTIMONIALS.filter((item) => !item.isFeatured)
+const TOP_ROW = MOVING_TESTIMONIALS.filter((_, index) => index % 2 === 0)
+const BOTTOM_ROW = MOVING_TESTIMONIALS.filter((_, index) => index % 2 === 1)
 
 export function TrustedBy() {
+  const [isPaused, setIsPaused] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+  const commentsId = useId()
+
   return (
     <Panel id={ID} className="screen-line-bottom-none">
       <HandwrittenNote
@@ -79,67 +81,192 @@ export function TrustedBy() {
         <LinkedInIcon className="inline size-3.5 text-foreground" />
       </div>
 
-      {/* Testimonial cards */}
-      <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-6">
-        {TESTIMONIALS.map((item, index) => (
-          <a
-            key={item.url}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              "group/card block h-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-              index < 2 ? "sm:col-span-3" : "sm:col-span-2"
-            )}
-          >
-            <TestimonialSpotlight className="h-full">
-              <Testimonial>
-                <TestimonialQuote className="min-h-12 font-sans text-sm">
-                  <ExpandableQuote quote={item.quote} />
-                </TestimonialQuote>
-
-                <TestimonialAuthor>
-                  <TestimonialAvatar>
-                    <TestimonialAvatarImg
-                      src={item.authorAvatar}
-                      alt={item.authorName}
-                    />
-                    <TestimonialAvatarRing />
-                  </TestimonialAvatar>
-
-                  <TestimonialAuthorName>
-                    {item.authorName}
-                  </TestimonialAuthorName>
-                  <TestimonialAuthorTagline>
-                    {item.authorTagline}
-                  </TestimonialAuthorTagline>
-                </TestimonialAuthor>
-              </Testimonial>
-            </TestimonialSpotlight>
-          </a>
+      <div className="grid gap-3 px-4 pt-4 pb-3 sm:grid-cols-2">
+        {FEATURED_TESTIMONIALS.map((item) => (
+          <TestimonialCard key={item.authorName} item={item} />
         ))}
       </div>
 
-      {/* Button: All builders -> */}
-      <div className="flex justify-center py-4">
+      <div id={commentsId}>
+        {showAll ? (
+          <div className="grid gap-3 px-4 sm:grid-cols-2 lg:grid-cols-3">
+            {MOVING_TESTIMONIALS.map((item) => (
+              <TestimonialCard key={item.authorName} item={item} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex min-w-0 flex-col gap-3">
+            <TestimonialRow
+              items={TOP_ROW}
+              direction="right"
+              isPaused={isPaused}
+            />
+            <TestimonialRow
+              items={BOTTOM_ROW}
+              direction="left"
+              isPaused={isPaused}
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="flex justify-center gap-2 py-4">
+        {!showAll && (
+          <Button
+            variant="secondary"
+            size="icon-sm"
+            aria-label={isPaused ? "Resume testimonials" : "Pause testimonials"}
+            onClick={() => setIsPaused((paused) => !paused)}
+            className="motion-reduce:hidden"
+          >
+            {isPaused ? <Play aria-hidden /> : <Pause aria-hidden />}
+          </Button>
+        )}
         <Button
           variant="secondary"
           size="sm"
           className="gap-2 pr-2.5 pl-3 shadow-[inset_0_0_1px] shadow-foreground/20"
-          nativeButton={false}
-          render={
-            <a
-              href="https://x.com/search?q=%40Om_Patil19"
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-          }
+          aria-controls={commentsId}
+          aria-expanded={showAll}
+          onClick={() => setShowAll((expanded) => !expanded)}
         >
-          All builders
-          <ArrowRight className="size-4" />
+          {showAll ? "Show fewer" : "All builders"}
+          {showAll ? <ChevronUp aria-hidden /> : <ChevronDown aria-hidden />}
         </Button>
       </div>
     </Panel>
+  )
+}
+
+function TestimonialRow({
+  items,
+  direction,
+  isPaused,
+}: {
+  items: TestimonialEntry[]
+  direction: "left" | "right"
+  isPaused: boolean
+}) {
+  const rowRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const row = rowRef.current
+    if (!row || isPaused) return
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const scrollDirection = direction === "left" ? 1 : -1
+    let timer: number | undefined
+    let isVisible = false
+    let scrollEnd = 0
+
+    function scrollRow() {
+      if (
+        row &&
+        !row.matches(
+          ":hover, :focus-within, :has(button[aria-expanded='true'])"
+        )
+      ) {
+        const next = row.scrollLeft + scrollDirection
+        row.scrollLeft = next < 0 ? scrollEnd : next > scrollEnd ? 0 : next
+      }
+    }
+
+    function syncScrolling() {
+      window.clearInterval(timer)
+      if (isVisible && scrollEnd > 0 && !reducedMotion.matches) {
+        timer = window.setInterval(scrollRow, 40)
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting
+      syncScrolling()
+    })
+    const resizeObserver = new ResizeObserver(() => {
+      scrollEnd = row.scrollWidth - row.clientWidth
+      syncScrolling()
+    })
+    observer.observe(row)
+    resizeObserver.observe(row)
+    reducedMotion.addEventListener("change", syncScrolling)
+    return () => {
+      observer.disconnect()
+      resizeObserver.disconnect()
+      window.clearInterval(timer)
+      reducedMotion.removeEventListener("change", syncScrolling)
+    }
+  }, [direction, isPaused])
+
+  return (
+    <div
+      ref={rowRef}
+      data-testimonial-direction={direction}
+      className="flex scrollbar-thin gap-3 overflow-x-auto overscroll-x-contain px-4"
+    >
+      {items.map((item) => (
+        <TestimonialCard
+          key={item.authorName}
+          item={item}
+          className="w-64 shrink-0 sm:w-72"
+        />
+      ))}
+    </div>
+  )
+}
+
+function TestimonialCard({
+  item,
+  className,
+}: {
+  item: TestimonialEntry
+  className?: string
+}) {
+  return (
+    <TestimonialSpotlight className={cn("min-w-0", className)}>
+      <Testimonial>
+        <TestimonialQuote className="min-h-12 font-sans text-sm">
+          <ExpandableQuote quote={item.quote} author={item.authorName} />
+        </TestimonialQuote>
+
+        <TestimonialAuthor>
+          <TestimonialAvatar>
+            {item.authorAvatar ? (
+              <TestimonialAvatarImg
+                src={item.authorAvatar}
+                alt=""
+                className="object-cover"
+              />
+            ) : (
+              <span
+                aria-hidden
+                className="grid size-full place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground"
+              >
+                {item.authorName
+                  .split(" ")
+                  .slice(-2)
+                  .map((name) => name[0])
+                  .join("")}
+              </span>
+            )}
+            <TestimonialAvatarRing />
+          </TestimonialAvatar>
+
+          <TestimonialAuthorName>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm after:absolute after:inset-0 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              {item.authorName}
+            </a>
+          </TestimonialAuthorName>
+          <TestimonialAuthorTagline>
+            {item.authorTagline}
+          </TestimonialAuthorTagline>
+        </TestimonialAuthor>
+      </Testimonial>
+    </TestimonialSpotlight>
   )
 }
 
@@ -153,12 +280,15 @@ function getTruncatedText(text: string, maxLength: number) {
 
 function ExpandableQuote({
   quote,
-  maxLength = 35,
+  author,
+  maxLength = 85,
 }: {
   quote: string
+  author: string
   maxLength?: number
 }) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const quoteId = useId()
 
   if (quote.length <= maxLength) {
     return <p>{renderQuoteText(quote)}</p>
@@ -166,34 +296,21 @@ function ExpandableQuote({
 
   const truncatedText = getTruncatedText(quote, maxLength)
 
-  const handleToggle = (e: React.MouseEvent | React.KeyboardEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setIsExpanded((prev) => !prev)
-  }
-
   return (
     <p>
-      {renderQuoteText(isExpanded ? quote : truncatedText)}
-      {!isExpanded && (
-        <span className="text-muted-foreground/70 select-none"> ... </span>
-      )}
-      <span
-        role="button"
-        tabIndex={0}
-        onClick={handleToggle}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            handleToggle(e)
-          }
-        }}
-        className={cn(
-          "inline-block cursor-pointer font-medium text-primary select-none hover:underline focus-visible:outline-none",
-          isExpanded ? "ml-1.5" : ""
-        )}
+      <span id={quoteId}>
+        {renderQuoteText(isExpanded ? quote : `${truncatedText}\u2026`)}
+      </span>{" "}
+      <button
+        type="button"
+        aria-controls={quoteId}
+        aria-expanded={isExpanded}
+        aria-label={`Read ${isExpanded ? "less" : "more"} from ${author}`}
+        onClick={() => setIsExpanded((expanded) => !expanded)}
+        className="relative z-10 rounded-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
-        {isExpanded ? "less" : "more"}
-      </span>
+        {isExpanded ? "Less" : "More"}
+      </button>
     </p>
   )
 }
@@ -212,65 +329,5 @@ function renderQuoteText(quote: string) {
     )
   )
 }
-
-const TESTIMONIALS: TestimonialType[] = [
-  {
-    authorAvatar: "/images/avatars/krupapatil.png",
-    authorName: "Krupa Patil",
-    authorTagline: "Technology Lead at Infosys",
-    url: "https://www.linkedin.com/feed/update/urn:li:activity:7515069808468582400/?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287516006988640575488%2Curn%3Ali%3Aactivity%3A7515069808468582400%29",
-    quote:
-      "Congrats on the launch, Om! \u{1F680} It’s refreshing to see a portfolio focused on shipping practical AI products rather than just building quick demos. The inclusion of the 40+ free UI components and blocks is an awesome addition for the dev community. Looking forward to checking out the agentic workflows!",
-  },
-  {
-    authorAvatar: "/images/avatars/atharvachitambar.jpg",
-    authorName: "Atharva Chitambar",
-    authorTagline: "Marketing Analyst at DeltaX",
-    url: "https://www.linkedin.com/posts/om-patil19_om-patil-ai-engineer-genai-agentic-systems-activity-7515069808468582400-h10O",
-    quote: "Keep up the good work Om!!",
-  },
-  {
-    authorAvatar: "/images/avatars/shridhar9700.jpg",
-    authorName: "Shridhar Patil",
-    authorTagline: "@shridhar9700 on X",
-    url: "https://x.com/shridhar9700/status/2109267596365455549",
-    quote: "@Om_Patil19 Impressive !!!",
-  },
-  {
-    authorAvatar: "/images/avatars/iamnitin_47.jpg",
-    authorName: "Nitin Shinde",
-    authorTagline: "@iamnitin_47 on X",
-    url: "https://x.com/iamnitin_47/status/2109277664699895965",
-    quote: "@Om_Patil19 Absolutely \u{1F525}",
-  },
-  {
-    authorAvatar: "/images/avatars/swarooppatilx.jpg",
-    authorName: "Swaroop",
-    authorTagline: "@swarooppatilx on X",
-    url: "https://x.com/swarooppatilx/status/2109268585105490253",
-    quote: "@Om_Patil19 great work!",
-  },
-  {
-    authorAvatar: "/images/avatars/rohittmore.jpg",
-    authorName: "rσнιт ☘️",
-    authorTagline: "@rohittmore on X",
-    url: "https://x.com/rohittmore/status/2109396177993306330",
-    quote: "@Om_Patil19 Clean work.",
-  },
-  {
-    authorAvatar: "/images/avatars/vedantkolte.png",
-    authorName: "Vedant Kolte",
-    authorTagline: "@VedantKolt80806 on X",
-    url: "https://x.com/VedantKolt80806/status/2109511306277711909",
-    quote: "@Om_Patil19 Impressive work!",
-  },
-  {
-    authorAvatar: "/images/avatars/rajlaxmi1905.jpg",
-    authorName: "Rajlaxmi",
-    authorTagline: "@Rajlaxmi1905 on X",
-    url: "https://x.com/Rajlaxmi1905/status/2109391273333522740",
-    quote: "@Om_Patil19 Nice work om👏",
-  },
-]
 
 // Om Patil portfolio

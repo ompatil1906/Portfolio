@@ -86,6 +86,12 @@ const MENU_LINKS: CommandLinkItem[] = [
     shortcut: "GH",
   },
   {
+    title: "Blog",
+    href: "/blog",
+    kind: "page",
+    icon: <FileTextIcon />,
+  },
+  {
     title: "Components",
     href: "/components",
     kind: "page",
@@ -303,6 +309,37 @@ export function CommandMenu({
     [click, setTheme]
   )
 
+  const blogPosts = useMemo(
+    () => docs.filter((doc) => doc.category === "blog"),
+    [docs]
+  )
+
+  const blogGroup = useMemo(() => {
+    if (!blogPosts || blogPosts.length === 0) {
+      return null
+    }
+
+    return (
+      <CommandGroup heading="Blog">
+        {blogPosts.map((post) => (
+          <CommandMenuItem
+            key={post.slug}
+            keywords={["blog", "article"]}
+            onHighlight={() => {
+              setSelectedCommandKind("page")
+            }}
+            onSelect={() => {
+              handleOpenLink(`/blog/${post.slug}`)
+            }}
+          >
+            <FileTextIcon />
+            <p className="line-clamp-1">{post.title}</p>
+          </CommandMenuItem>
+        ))}
+      </CommandGroup>
+    )
+  }, [blogPosts, handleOpenLink])
+
   const components = useMemo(
     () =>
       docs
@@ -449,6 +486,8 @@ export function CommandMenu({
               onLinkHighlight={handleLinkHighlight}
               onLinkSelect={handleOpenLink}
             />
+
+            {blogGroup}
 
             {componentsGroup}
 
